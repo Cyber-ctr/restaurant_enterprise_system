@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% set title = 'Sales Forecast' %}
+{% block content %}
+<div class="grid two-col">
+  <div class="card stat">
+    <span>Predicted Sales for Next 30 Days</span>
+    <strong>{{ prediction|round(2) }}</strong>
+  </div>
+  <div class="card">
+    <h3>Forecast Logic</h3>
+    <p class="muted">This enterprise version uses a rolling average from recent sales and can later be replaced with a trained ML model.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Last 14 Days</h3>
+  <canvas id="salesLine" height="110"></canvas>
+</div>
+
+<script>
+const recentDays = {{ recent_days|tojson }};
+new Chart(document.getElementById('salesLine'), {
+  type: 'line',
+  data: {
+    labels: recentDays.map(d => d.date),
+    datasets: [{
+      label: 'Sales',
+      data: recentDays.map(d => d.sales),
+      tension: 0.35
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: true } }
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% set title = 'Accounting' %}
+{% block content %}
+<section class="grid stats-grid">
+  <div class="card stat"><span>Sales</span><strong>{{ sales_total|round(2) }}</strong></div>
+  <div class="card stat"><span>Purchases</span><strong>{{ purchase_total|round(2) }}</strong></div>
+  <div class="card stat"><span>Expenses</span><strong>{{ expense_total|round(2) }}</strong></div>
+  <div class="card stat"><span>Net Profit</span><strong>{{ profit|round(2) }}</strong></div>
+</section>
+
+<div class="grid two-col">
+  <div class="card">
+    <h3>Record Expense</h3>
+    <form method="post" action="{{ url_for('add_expense') }}" class="form-grid">
+      <label>Category <input name="category" required></label>
+      <label>Description <input name="description" required></label>
+      <label>Amount <input type="number" step="0.01" name="amount" required></label>
+      <button class="btn primary" type="submit">Save Expense</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Accounting Controls</h3>
+    <p class="muted">Track daily spending, market purchases and operating costs for better control.</p>
+  </div>
+</div>
+
+<div class="grid two-col">
+  <div class="card">
+    <h3>Recent Expenses</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Category</th><th>Description</th><th>Amount</th><th>Date</th></tr></thead>
+        <tbody>
+          {% for e in expenses %}
+            <tr><td>{{ e.category }}</td><td>{{ e.description }}</td><td>{{ e.amount|round(2) }}</td><td>{{ e.expense_date.strftime('%Y-%m-%d') }}</td></tr>
+          {% else %}
+            <tr><td colspan="4">No expenses yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Recent Purchases</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Supplier</th><th>Amount</th><th>Date</th></tr></thead>
+        <tbody>
+          {% for p in purchases %}
+            <tr><td>{{ p.item_name }}</td><td>{{ p.supplier }}</td><td>{{ p.amount|round(2) }}</td><td>{{ p.purchase_date.strftime('%Y-%m-%d') }}</td></tr>
+          {% else %}
+            <tr><td colspan="4">No purchases yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

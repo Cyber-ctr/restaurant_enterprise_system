@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% set title = 'Dashboard' %}
+{% block content %}
+<section class="grid stats-grid">
+  <div class="card stat"><span>Total Sales</span><strong>{{ stats.total_sales|round(2) }}</strong></div>
+  <div class="card stat"><span>Total Expenses</span><strong>{{ stats.total_expenses|round(2) }}</strong></div>
+  <div class="card stat"><span>Profit</span><strong>{{ stats.profit|round(2) }}</strong></div>
+  <div class="card stat"><span>Low Stock Items</span><strong>{{ stats.low_stock }}</strong></div>
+  <div class="card stat"><span>Pending Reminders</span><strong>{{ stats.pending_reminders }}</strong></div>
+  <div class="card stat"><span>Dish Logs</span><strong>{{ stats.dish_logs }}</strong></div>
+</section>
+
+<section class="grid two-col">
+  <div class="card">
+    <h3>Quick Access</h3>
+    <div class="pill-row">
+      {% for card in visible_cards %}
+        <span class="pill">{{ card }}</span>
+      {% endfor %}
+    </div>
+    <p class="muted">Your access is restricted by role and working hours.</p>
+  </div>
+  <div class="card">
+    <h3>Operations Snapshot</h3>
+    <canvas id="kpiChart" height="120"></canvas>
+  </div>
+</section>
+
+<script>
+fetch("{{ url_for('api_kpis') }}").then(r => r.json()).then(data => {
+  const ctx = document.getElementById('kpiChart');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Sales', 'Expenses', 'Profit', 'Inventory'],
+      datasets: [{
+        label: 'KPI',
+        data: [data.sales_total, data.expense_total, data.profit, data.inventory_count]
+      }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } } }
+  });
+});
+</script>
+{% endblock %}

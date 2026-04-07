@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% set title = 'Reminders' %}
+{% block content %}
+<div class="grid two-col">
+  <div class="card">
+    <h3>Create Reminder</h3>
+    <form method="post" class="form-grid">
+      <label>Title <input name="title" required></label>
+      <label>Due Date <input type="date" name="due_date" required></label>
+      <label>Type
+        <select name="reminder_type" required>
+          <option value="rent">Rent</option>
+          <option value="bank">Bank</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <button class="btn primary" type="submit">Save Reminder</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Payment Control</h3>
+    <p class="muted">Use this for rent payment reminders and monthly bank payment reminders.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Title</th><th>Type</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+      {% for r in reminders %}
+        <tr class="{% if r.status == 'pending' and r.due_date <= current_year|string %}{% endif %}">
+          <td>{{ r.title }}</td>
+          <td>{{ r.reminder_type }}</td>
+          <td>{{ r.due_date.strftime('%Y-%m-%d') }}</td>
+          <td><span class="pill {% if r.status == 'done' %}pill-done{% endif %}">{{ r.status }}</span></td>
+          <td>
+            <form method="post" action="{{ url_for('toggle_reminder', reminder_id=r.id) }}">
+              <button class="btn small" type="submit">Toggle</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No reminders yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% set title = 'Login' %}
+{% block content %}
+<div class="auth-card">
+  <h3>Sign in</h3>
+  <p class="muted">Use the default demo accounts below.</p>
+  <div class="demo-accounts">
+    <code>owner / Owner123!</code>
+    <code>manager / Manager123!</code>
+    <code>cook / Cook123!</code>
+    <code>secretary / Secretary123!</code>
+  </div>
+  <form method="post" class="form-grid">
+    <label>Username
+      <input name="username" required autocomplete="username">
+    </label>
+    <label>Password
+      <input type="password" name="password" required autocomplete="current-password">
+    </label>
+    <button class="btn primary" type="submit">Login</button>
+  </form>
+</div>
+{% endblock %}
