@@ -4,18 +4,19 @@
 <div class="grid two-col">
   <div class="card">
     <h3>Create Reminder</h3>
-    <form method="post" class="form-grid">
-      <label>Title <input name="title" required></label>
-      <label>Due Date <input type="date" name="due_date" required></label>
-      <label>Type
-        <select name="reminder_type" required>
-          <option value="rent">Rent</option>
-          <option value="bank">Bank</option>
-          <option value="other">Other</option>
-        </select>
-      </label>
-      <button class="btn primary" type="submit">Save Reminder</button>
-    </form>
+    <form method="post" action="{{ url_for('reminders') }}" class="form-grid">
+  {{ csrf_token() }}
+  <label>Title <input name="title" required></label>
+  <label>Due Date <input type="date" name="due_date" required></label>
+  <label>Type
+    <select name="reminder_type" required>
+      <option value="rent">Rent</option>
+      <option value="bank">Bank</option>
+      <option value="other">Other</option>
+    </select>
+  </label>
+  <button class="btn primary" type="submit">Save Reminder</button>
+</form>
   </div>
   <div class="card">
     <h3>Payment Control</h3>
@@ -29,15 +30,16 @@
       <thead><tr><th>Title</th><th>Type</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead>
       <tbody>
       {% for r in reminders %}
-        <tr class="{% if r.status == 'pending' and r.due_date <= current_year|string %}{% endif %}">
+       <tr class="{% if r.status == 'pending' and r.due_date <= today %}low-stock{% endif %}">
           <td>{{ r.title }}</td>
           <td>{{ r.reminder_type }}</td>
           <td>{{ r.due_date.strftime('%Y-%m-%d') }}</td>
           <td><span class="pill {% if r.status == 'done' %}pill-done{% endif %}">{{ r.status }}</span></td>
           <td>
             <form method="post" action="{{ url_for('toggle_reminder', reminder_id=r.id) }}">
-              <button class="btn small" type="submit">Toggle</button>
-            </form>
+  {{ csrf_token() }}
+  <button class="btn small" type="submit">Toggle</button>
+</form>
           </td>
         </tr>
       {% else %}
