@@ -1,4 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const sidebar = document.querySelector('.sidebar');
+  const menuButton = document.querySelector('.mobile-menu');
+
+  if (menuButton && sidebar) {
+    menuButton.addEventListener('click', () => {
+      const isOpen = sidebar.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (event) => {
+      if (window.innerWidth <= 900 &&
+          sidebar.classList.contains('open') &&
+          !sidebar.contains(event.target) &&
+          !menuButton.contains(event.target)) {
+        sidebar.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   // --- CSRF token retrieval ---
   const csrfMeta = document.querySelector('meta[name="csrf-token"]');
   const CSRF_TOKEN = csrfMeta ? csrfMeta.getAttribute('content') : null;

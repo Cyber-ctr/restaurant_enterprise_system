@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% set title = "Server Error" %}
 {% block content %}
-<div class="card center">
-  <h2>500 — Server error</h2>
+<div class="card error-card center">
+  <span class="error-code">500</span>
+  <h2>Server error</h2>
   <p class="muted">Something went wrong on the server. Try again later or contact the administrator.</p>
   <p><a class="btn" href="{{ url_for('index') }}">Go home</a></p>
 </div>

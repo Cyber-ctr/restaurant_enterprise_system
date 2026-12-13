@@ -26,7 +26,12 @@ new Chart(document.getElementById('salesLine'), {
     datasets: [{
       label: 'Sales',
       data: recentDays.map(d => d.sales),
-      tension: 0.35
+      tension: 0.35,
+      borderColor: '#6754d9',
+      backgroundColor: 'rgba(103,84,217,.10)',
+      pointRadius: 3,
+      pointBackgroundColor: '#6754d9',
+      fill: true
     }]
   },
   options: {

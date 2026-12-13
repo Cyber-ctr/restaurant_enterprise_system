@@ -3,7 +3,8 @@
 {% block content %}
 <div class="grid two-col">
   <div class="card">
-    <h3>Log Dishes Served / Prepared</h3>
+    <h3>Kitchen log</h3>
+    <p class="small-muted" style="margin:-10px 0 14px">Record dishes served or prepared.</p>
     <form method="post" action="{{ url_for('cook') }}" class="form-grid">
   {{ csrf_token() }}
   <label>Dish Name <input name="dish_name" required></label>

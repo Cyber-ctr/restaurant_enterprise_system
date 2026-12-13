@@ -3,16 +3,21 @@
 {% block content %}
 <div class="grid two-col">
   <div class="card">
-    <h3>Add / Update Inventory</h3>
+    <h3>Inventory item</h3>
+    <p class="small-muted" style="margin:-10px 0 14px">Add a new item or update an existing stock record.</p>
     <form method="post" action="{{ url_for('inventory') }}" class="form-grid">
   {{ csrf_token() }}
-  <label>Name <input name="name" required></label>
-  <label>Category <input name="category" value="General"></label>
-  <label>Quantity <input type="number" step="0.01" name="quantity" required></label>
-  <label>Unit <input name="unit" value="pcs"></label>
-  <label>Unit Cost <input type="number" step="0.01" name="unit_cost" required></label>
-  <label>Reorder Level <input type="number" step="0.01" name="reorder_level" required></label>
-  <button class="btn primary" type="submit">Save Inventory</button>
+  <label>Name <input name="name" placeholder="e.g. Rice" required></label>
+  <div class="form-grid two-fields">
+    <label>Category <input name="category" value="General"></label>
+    <label>Unit <input name="unit" value="pcs"></label>
+  </div>
+  <div class="form-grid two-fields">
+    <label>Quantity <input type="number" step="0.01" name="quantity" placeholder="0" required></label>
+    <label>Reorder Level <input type="number" step="0.01" name="reorder_level" placeholder="0" required></label>
+  </div>
+  <label>Unit Cost <input type="number" step="0.01" name="unit_cost" placeholder="0.00" required></label>
+  <button class="btn primary" type="submit">Save inventory</button>
 </form>
   </div>
   <div class="card">

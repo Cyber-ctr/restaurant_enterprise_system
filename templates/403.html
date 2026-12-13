@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% set title = "Access Denied" %}
 {% block content %}
-<div class="card center">
-  <h2>403 — Access denied</h2>
+<div class="card error-card center">
+  <span class="error-code">403</span>
+  <h2>Access denied</h2>
   <p class="muted">You don't have permission to view this page.</p>
   <p><a class="btn" href="{{ url_for('index') }}">Return home</a></p>
 </div>

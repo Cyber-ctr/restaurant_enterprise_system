@@ -3,7 +3,8 @@
 {% block content %}
 <div class="grid two-col">
   <div class="card">
-    <h3>Create Reminder</h3>
+    <h3>Create reminder</h3>
+    <p class="small-muted" style="margin:-10px 0 14px">Schedule rent, bank or other payments.</p>
     <form method="post" action="{{ url_for('reminders') }}" class="form-grid">
   {{ csrf_token() }}
   <label>Title <input name="title" required></label>
@@ -34,7 +35,7 @@
           <td>{{ r.title }}</td>
           <td>{{ r.reminder_type }}</td>
           <td>{{ r.due_date.strftime('%Y-%m-%d') }}</td>
-          <td><span class="pill {% if r.status == 'done' %}pill-done{% endif %}">{{ r.status }}</span></td>
+          <td><span class="status-pill {% if r.status == 'done' %}done{% endif %}"><span class="status-dot"></span>{{ r.status }}</span></td>
           <td>
             <form method="post" action="{{ url_for('toggle_reminder', reminder_id=r.id) }}">
   {{ csrf_token() }}

@@ -11,36 +11,57 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>
+<body{% if not current_user.is_authenticated %} class="auth-page"{% endif %}>
   <div class="shell">
     <aside class="sidebar">
       <div class="brand">
         <div class="logo">R</div>
         <div>
-          <h1>Royal Restaurant ERP</h1>
-          <p>Operations • Accounting • Control</p>
+          <h1>Royal Restaurant</h1>
+          <p>Enterprise ERP</p>
         </div>
       </div>
       {% if current_user.is_authenticated %}
       <nav>
-        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+          <span class="nav-icon" aria-hidden="true">▦</span>Dashboard
+        </a>
         {% if current_user.role in ['manager', 'owner'] %}
-          <a href="{{ url_for('inventory') }}">Inventory</a>
-          <a href="{{ url_for('accounting') }}">Accounting</a>
-          <a href="{{ url_for('forecast') }}">Forecast</a>
-          <a href="{{ url_for('reminders') }}">Reminders <span class="badge">{{ pending_reminders }}</span></a>
+          <a href="{{ url_for('inventory') }}" class="{% if request.endpoint in ['inventory', 'new_purchase'] %}active{% endif %}">
+            <span class="nav-icon" aria-hidden="true">▤</span>Inventory
+          </a>
+          <a href="{{ url_for('accounting') }}" class="{% if request.endpoint in ['accounting', 'add_expense'] %}active{% endif %}">
+            <span class="nav-icon" aria-hidden="true">◫</span>Accounting
+          </a>
+          <a href="{{ url_for('forecast') }}" class="{% if request.endpoint == 'forecast' %}active{% endif %}">
+            <span class="nav-icon" aria-hidden="true">⌁</span>Forecast
+          </a>
+          <a href="{{ url_for('reminders') }}" class="{% if request.endpoint in ['reminders', 'toggle_reminder'] %}active{% endif %}">
+            <span class="nav-icon" aria-hidden="true">◷</span>Reminders
+            {% if pending_reminders %}<span class="badge">{{ pending_reminders }}</span>{% endif %}
+          </a>
         {% endif %}
         {% if current_user.role in ['secretary', 'manager', 'owner'] %}
-          <a href="{{ url_for('sales') }}">Sales</a>
+          <a href="{{ url_for('sales') }}" class="{% if request.endpoint in ['sales', 'new_sale'] %}active{% endif %}">
+            <span class="nav-icon" aria-hidden="true">◈</span>Sales
+          </a>
         {% endif %}
         {% if current_user.role in ['cook', 'manager', 'owner'] %}
-          <a href="{{ url_for('cook') }}">Cook Log</a>
+          <a href="{{ url_for('cook') }}" class="{% if request.endpoint == 'cook' %}active{% endif %}">
+            <span class="nav-icon" aria-hidden="true">♨</span>Cook Log
+          </a>
         {% endif %}
         {% if current_user.role == 'owner' %}
-          <a href="{{ url_for('audit') }}">Audit Trail</a>
-          <a href="{{ url_for('reports') }}">Reports</a>
+          <a href="{{ url_for('audit') }}" class="{% if request.endpoint == 'audit' %}active{% endif %}">
+            <span class="nav-icon" aria-hidden="true">✓</span>Audit Trail
+          </a>
+          <a href="{{ url_for('reports') }}" class="{% if request.endpoint == 'reports' %}active{% endif %}">
+            <span class="nav-icon" aria-hidden="true">▥</span>Reports
+          </a>
         {% endif %}
-        <a href="{{ url_for('logout') }}" class="danger-link">Logout</a>
+        <a href="{{ url_for('logout') }}" class="danger-link">
+          <span class="nav-icon" aria-hidden="true">↪</span>Logout
+        </a>
       </nav>
       {% else %}
       <p class="muted">Please sign in.</p>
@@ -52,12 +73,20 @@
 
     <main class="main">
       <header class="topbar">
-        <div>
+        {% if current_user.is_authenticated %}
+        <button class="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        {% endif %}
+        <div class="topbar-title">
           <h2>{{ title if title else 'Dashboard' }}</h2>
-          <p class="muted">Mandatory access control • Role secured</p>
+          <p class="muted">{{ today.strftime('%A, %d %B %Y') if today else 'Restaurant operations' }}</p>
         </div>
         {% if current_user.is_authenticated %}
-          <div class="user-chip">{{ current_user.username }} · {{ current_user.role }}</div>
+          <div class="topbar-actions">
+            <div class="user-chip">
+              <span class="avatar">{{ current_user.username[0] }}</span>
+              <div>{{ current_user.username }}<span class="role-label">{{ current_user.role }}</span></div>
+            </div>
+          </div>
         {% endif %}
       </header>
 

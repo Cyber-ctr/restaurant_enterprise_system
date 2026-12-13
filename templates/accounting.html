@@ -10,7 +10,8 @@
 
 <div class="grid two-col">
   <div class="card">
-    <h3>Record Expense</h3>
+    <h3>Record expense</h3>
+    <p class="small-muted" style="margin:-10px 0 14px">Capture an operating cost as it occurs.</p>
     <form method="post" action="{{ url_for('add_expense') }}" class="form-grid">
   {{ csrf_token() }}
   <label>Category <input name="category" required></label>

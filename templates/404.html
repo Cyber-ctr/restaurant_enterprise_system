@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% set title = "Page Not Found" %}
 {% block content %}
-<div class="card center">
-  <h2>404 — Page not found</h2>
+<div class="card error-card center">
+  <span class="error-code">404</span>
+  <h2>Page not found</h2>
   <p class="muted">The page you requested doesn't exist. Check the URL or return to the dashboard.</p>
   <p><a class="btn" href="{{ url_for('index') }}">Go home</a></p>
 </div>

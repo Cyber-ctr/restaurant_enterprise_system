@@ -2,7 +2,23 @@
 {% set title = 'Owner Reports' %}
 {% block content %}
 <div class="card">
-  <h3>Enterprise Reports</h3>
-  <p class="muted">Reserved for owner access only. Add exports here for PDF, Excel, and monthly performance summaries.</p>
+  <div class="page-heading">
+    <div>
+      <h3>Enterprise reports</h3>
+      <p class="muted" style="margin:4px 0 0">Owner-only operational reporting</p>
+    </div>
+  </div>
+  <div class="grid two-col" style="margin:0">
+    <div class="card" style="box-shadow:none;background:var(--surface-soft)">
+      <h3>Sales performance</h3>
+      <p class="muted">Revenue, dish sales and serving trends.</p>
+      <button class="btn small" type="button" onclick="window.print()">Print report</button>
+    </div>
+    <div class="card" style="box-shadow:none;background:var(--surface-soft)">
+      <h3>Financial summary</h3>
+      <p class="muted">Purchases, expenses and net profit.</p>
+      <button class="btn small" type="button" onclick="window.print()">Print report</button>
+    </div>
+  </div>
 </div>
 {% endblock %}
