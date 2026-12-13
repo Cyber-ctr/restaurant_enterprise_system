@@ -2,6 +2,7 @@ from datetime import datetime, date, timedelta
 from functools import wraps
 from uuid import uuid4
 import logging
+import os
 
 from flask import (
     Flask, render_template, request, redirect, url_for,
@@ -716,8 +717,14 @@ def seed_admin():
 # -------------------------
 # Run
 # -------------------------
-if __name__ == "__main__":
+def init_db():
     with app.app_context():
         db.create_all()
         seed_admin()
-    app.run(debug=True)
+
+
+init_db()
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.getenv("PORT", "8080")),
+            debug=os.getenv("FLASK_DEBUG") == "1")
