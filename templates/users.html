@@ -6,7 +6,7 @@
     <h3>Create account</h3>
     <p class="small-muted">Create a staff login and assign only the access it needs.</p>
     <form method="post" action="{{ url_for('user_management') }}" class="form-grid">
-      {{ csrf_token() }}
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <label>Username
         <input name="username" maxlength="80" autocomplete="off" placeholder="e.g. kitchen.staff" required>
       </label>
@@ -70,7 +70,7 @@
               <button class="btn small" type="button" disabled>Current account</button>
             {% else %}
               <form method="post" action="{{ url_for('toggle_user', user_id=user.id) }}">
-                {{ csrf_token() }}
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button class="btn small {% if user.active %}danger-button{% else %}primary{% endif %}" type="submit">
                   {{ 'Deactivate' if user.active else 'Activate' }}
                 </button>
