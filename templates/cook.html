@@ -6,7 +6,7 @@
     <h3>Kitchen log</h3>
     <p class="small-muted" style="margin:-10px 0 14px">Record dishes served or prepared.</p>
     <form method="post" action="{{ url_for('cook') }}" class="form-grid">
-  {{ csrf_token() }}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <label>Dish Name <input name="dish_name" required></label>
   <label>Quantity <input type="number" step="0.01" name="quantity" required></label>
   <button class="btn primary" type="submit">Save Dish Log</button>
