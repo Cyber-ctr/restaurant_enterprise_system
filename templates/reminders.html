@@ -6,7 +6,7 @@
     <h3>Create reminder</h3>
     <p class="small-muted" style="margin:-10px 0 14px">Schedule rent, bank or other payments.</p>
     <form method="post" action="{{ url_for('reminders') }}" class="form-grid">
-  {{ csrf_token() }}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <label>Title <input name="title" required></label>
   <label>Due Date <input type="date" name="due_date" required></label>
   <label>Type
@@ -38,7 +38,7 @@
           <td><span class="status-pill {% if r.status == 'done' %}done{% endif %}"><span class="status-dot"></span>{{ r.status }}</span></td>
           <td>
             <form method="post" action="{{ url_for('toggle_reminder', reminder_id=r.id) }}">
-  {{ csrf_token() }}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <button class="btn small" type="submit">Toggle</button>
 </form>
           </td>

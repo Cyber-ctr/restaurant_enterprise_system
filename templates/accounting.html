@@ -13,7 +13,7 @@
     <h3>Record expense</h3>
     <p class="small-muted" style="margin:-10px 0 14px">Capture an operating cost as it occurs.</p>
     <form method="post" action="{{ url_for('add_expense') }}" class="form-grid">
-  {{ csrf_token() }}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <label>Category <input name="category" required></label>
   <label>Description <input name="description" required></label>
   <label>Amount <input type="number" step="0.01" name="amount" required></label>
