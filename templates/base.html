@@ -52,6 +52,9 @@
           </a>
         {% endif %}
         {% if current_user.role == 'owner' %}
+          <a href="{{ url_for('user_management') }}" class="{% if request.endpoint in ['user_management', 'toggle_user'] %}active{% endif %}">
+            <span class="nav-icon" aria-hidden="true">♙</span>Users
+          </a>
           <a href="{{ url_for('audit') }}" class="{% if request.endpoint == 'audit' %}active{% endif %}">
             <span class="nav-icon" aria-hidden="true">✓</span>Audit Trail
           </a>

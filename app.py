@@ -13,6 +13,7 @@ from flask_login import (
 )
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_wtf.csrf import CSRFProtect
+from sqlalchemy.exc import IntegrityError
 
 from config import Config
 from models import (
@@ -157,7 +158,8 @@ def mandatory_access_control():
 @login_manager.user_loader
 def load_user(user_id):
     try:
-        return User.query.get(int(user_id))
+        user = User.query.get(int(user_id))
+        return user if user and user.active else None
     except Exception:
         return None
 
@@ -599,6 +601,83 @@ def forecast():
 @role_required("owner")
 def reports():
     return render_template("reports.html")
+
+
+# User management (owner only)
+@app.route("/users", methods=["GET", "POST"])
+@login_required
+@role_required("owner")
+def user_management():
+    if request.method == "POST":
+        username = request.form.get("username", "").strip().lower()
+        password = request.form.get("password", "")
+        confirm_password = request.form.get("confirm_password", "")
+        role = request.form.get("role", "").strip()
+
+        if not username or len(username) > 80:
+            flash("Username is required and must be 80 characters or fewer.", "warning")
+            return redirect(url_for("user_management"))
+        if not username.replace("_", "").replace("-", "").replace(".", "").isalnum():
+            flash("Username may only contain letters, numbers, periods, underscores and hyphens.", "warning")
+            return redirect(url_for("user_management"))
+        if role not in ROLE_ORDER:
+            flash("Select a valid role.", "warning")
+            return redirect(url_for("user_management"))
+        if len(password) < 12:
+            flash("Password must be at least 12 characters long.", "warning")
+            return redirect(url_for("user_management"))
+        if password != confirm_password:
+            flash("Passwords do not match.", "warning")
+            return redirect(url_for("user_management"))
+        if User.query.filter_by(username=username).first():
+            flash("That username is already in use.", "warning")
+            return redirect(url_for("user_management"))
+
+        db.session.add(User(
+            username=username,
+            password_hash=generate_password_hash(password),
+            role=role,
+            active=True
+        ))
+        try:
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            flash("That username is already in use.", "warning")
+            return redirect(url_for("user_management"))
+
+        log_action(current_user.username, f"created user {username} with role {role}")
+        flash(f"User {username} was created.", "success")
+        return redirect(url_for("user_management"))
+
+    users = User.query.order_by(User.username.asc()).all()
+    return render_template("users.html", users=users)
+
+
+@app.route("/users/<int:user_id>/toggle", methods=["POST"])
+@login_required
+@role_required("owner")
+def toggle_user(user_id):
+    user = User.query.get_or_404(user_id)
+
+    if user.id == current_user.id:
+        flash("You cannot deactivate your own account.", "warning")
+        return redirect(url_for("user_management"))
+
+    if user.active and user.role == "owner":
+        active_owners = User.query.filter_by(role="owner", active=True).count()
+        if active_owners <= 1:
+            flash("The last active owner account cannot be deactivated.", "warning")
+            return redirect(url_for("user_management"))
+
+    user.active = not user.active
+    safe_commit()
+    log_action(
+        current_user.username,
+        f"{'activated' if user.active else 'deactivated'} user {user.username}"
+    )
+    flash(f"User {user.username} was {'activated' if user.active else 'deactivated'}.", "success")
+    return redirect(url_for("user_management"))
 
 
 # Audit logs (owner only)

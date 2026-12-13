@@ -409,6 +409,9 @@ input:hover:not(:focus), select:hover:not(:focus), textarea:hover:not(:focus) {
 .btn.primary:hover { background: var(--primary-dark); }
 .btn.small { min-height: 34px; padding: 6px 11px; font-size: 12px; }
 .btn.full { width: 100%; }
+.btn.danger-button { border-color: #f0d7d6; color: #b64f4d; background: #fff8f7; }
+.btn.danger-button:hover { border-color: #e7b6b3; background: #fff0ef; }
+.btn:disabled { cursor: not-allowed; opacity: .58; box-shadow: none; transform: none; }
 
 .table-wrap {
   overflow-x: auto;
@@ -476,6 +479,10 @@ tbody tr:hover { background: #fafaff; }
   background: #eaf6f2;
   color: #3c8c78;
 }
+
+.role-guide { display: grid; gap: 12px; margin-top: 20px; }
+.role-guide > div { display: flex; align-items: center; gap: 10px; }
+.role-guide > div > span:last-child { color: var(--muted); font-size: 12px; }
 
 .status-pill {
   display: inline-flex;

@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% set title = 'User Management' %}
+{% block content %}
+<section class="grid two-col">
+  <div class="card">
+    <h3>Create account</h3>
+    <p class="small-muted">Create a staff login and assign only the access it needs.</p>
+    <form method="post" action="{{ url_for('user_management') }}" class="form-grid">
+      {{ csrf_token() }}
+      <label>Username
+        <input name="username" maxlength="80" autocomplete="off" placeholder="e.g. kitchen.staff" required>
+      </label>
+      <label>Role
+        <select name="role" required>
+          <option value="" selected disabled>Choose a role</option>
+          <option value="secretary">Secretary</option>
+          <option value="cook">Cook</option>
+          <option value="manager">Manager</option>
+          <option value="owner">Owner</option>
+        </select>
+      </label>
+      <label>Temporary password
+        <input type="password" name="password" minlength="12" autocomplete="new-password" required>
+      </label>
+      <label>Confirm password
+        <input type="password" name="confirm_password" minlength="12" autocomplete="new-password" required>
+      </label>
+      <p class="small-muted">Use at least 12 characters. Passwords are stored as hashes.</p>
+      <button class="btn primary" type="submit">Create user</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Access guidance</h3>
+    <p class="muted">Choose the least-privileged role that fits each person's duties.</p>
+    <div class="role-guide">
+      <div><span class="pill">Secretary</span><span>Record and view sales.</span></div>
+      <div><span class="pill">Cook</span><span>Maintain kitchen logs.</span></div>
+      <div><span class="pill">Manager</span><span>Manage operations, inventory and accounting.</span></div>
+      <div><span class="pill">Owner</span><span>Full access, including reports and user management.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="page-heading">
+    <div>
+      <h3>Staff accounts</h3>
+      <p class="muted" style="margin:4px 0 0">Deactivate accounts to revoke future sign-ins without deleting their history.</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Username</th><th>Role</th><th>Created</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+      {% for user in users %}
+        <tr>
+          <td>{{ user.username }}{% if user.id == current_user.id %}<span class="small-muted"> (you)</span>{% endif %}</td>
+          <td><span class="pill">{{ user.role }}</span></td>
+          <td>{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+          <td>
+            <span class="status-pill {% if user.active %}done{% endif %}">
+              <span class="status-dot"></span>{{ 'Active' if user.active else 'Inactive' }}
+            </span>
+          </td>
+          <td>
+            {% if user.id == current_user.id %}
+              <button class="btn small" type="button" disabled>Current account</button>
+            {% else %}
+              <form method="post" action="{{ url_for('toggle_user', user_id=user.id) }}">
+                {{ csrf_token() }}
+                <button class="btn small {% if user.active %}danger-button{% else %}primary{% endif %}" type="submit">
+                  {{ 'Deactivate' if user.active else 'Activate' }}
+                </button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No users found.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
