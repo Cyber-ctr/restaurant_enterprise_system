@@ -510,20 +510,30 @@ canvas { max-height: 260px; }
 
 .auth-card > .muted { margin: 0 0 18px; }
 
+.auth-form {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.auth-form label { min-width: 0; }
+.auth-form .btn { width: 100%; min-width: 0; margin-top: 2px; }
+
 .demo-accounts {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
   margin: 16px 0 20px;
 }
 
 .demo-accounts code {
+  min-width: 0;
   padding: 8px;
   border-radius: 8px;
   background: var(--surface-soft);
   color: #626c80;
   font-size: 11px;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .error-card {

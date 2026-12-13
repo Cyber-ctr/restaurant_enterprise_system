@@ -12,7 +12,7 @@
     <code>cook / Cook123!</code>
     <code>secretary / Secretary123!</code>
   </div>
-  <form method="post" class="form-grid" action="{{ url_for('login') }}">
+  <form method="post" class="form-grid auth-form" action="{{ url_for('login') }}">
   {{ csrf_token() }}
   <label>Username
     <input name="username" required autocomplete="username">
@@ -20,7 +20,7 @@
   <label>Password
     <input type="password" name="password" required autocomplete="current-password">
   </label>
-  <button class="btn primary" type="submit">Login</button>
+  <button class="btn primary full" type="submit">Login</button>
 </form>
 </div>
 {% endblock %}
